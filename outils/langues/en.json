@@ -18,7 +18,6 @@
     "Déclarer un besoin": "Tell us what you need",
     "Menu": "Menu",
     "Ouvrir le menu": "Open the menu",
-    "Un souci ? On s’en occupe.": "Something wrong? We’ll handle it.",
     "Vous décrivez le problème en moins d’une minute. Nous choisissons l’entreprise dans notre réseau local, nous comparons les devis, et nous suivons les travaux jusqu’à la réception. Vous ne nous payez rien.": "You describe the problem in under a minute. We pick the right firm from our local network, we compare the quotes, and we follow the work through to completion. You pay us nothing.",
     "Je suis une entreprise": "I’m a trade business",
     "Entreprises assurées et vérifiées": "Insured, vetted firms",
@@ -156,7 +155,6 @@
     "VD Services intervient comme apporteur d’affaires et coordinateur. Les travaux sont réalisés, facturés et garantis par les entreprises partenaires, qui restent seules responsables de leur exécution. Les devis et factures sont établis par elles, directement au nom du client.": "VD Services acts as an introducer and coordinator. The work is carried out, invoiced and guaranteed by the partner firms, which remain solely responsible for performing it. Quotes and invoices are issued by them, directly in the client’s name.",
     "VD Services": "VD Services",
     "VD Services, Mandelieu-la-Napoule. Vous décrivez le problème, nous choisissons l’entreprise, nous négocions les devis et nous suivons les travaux. Secteur Fréjus – Nice.": "VD Services, Mandelieu-la-Napoule. You describe the problem, we choose the firm, we negotiate the quotes and we follow the work. Fréjus – Nice area.",
-    "VD Services — un souci ? On s’en occupe.": "VD Services — something wrong? We’ll handle it.",
     "Choisir la langue": "Choose your language",
     " sur 5\">": " out of 5\">",
     "— consultation, pilotage, coordination et assistance. Mandelieu-la-Napoule, secteur Fréjus – Nice. Vos coordonnées ne servent qu'au traitement de cette demande et ne sont transmises qu'à l'entreprise retenue. Conservation trois ans.": "— consulting, oversight, coordination and assistance. Mandelieu-la-Napoule, Fréjus – Nice area. Your details are used only to handle this request and are passed on only to the firm selected. Kept for three years.",
@@ -555,7 +553,10 @@
     "Appartements et villas, de Fréjus à Nice. Faites glisser pour comparer. Chaque photo vient du chantier qu’elle montre.": "Flats and villas, from Fréjus to Nice. Drag to compare. Every photo comes from the project it shows.",
     "<span class=\"etiq etiq-a\">Avant</span>": "<span class=\"etiq etiq-a\">Before</span>",
     "<span class=\"etiq etiq-b\">Après</span>": "<span class=\"etiq etiq-b\">After</span>",
-    "aria-label=\"Comparer l’avant et l’après\">": "aria-label=\"Compare before and after\">"
+    "aria-label=\"Comparer l’avant et l’après\">": "aria-label=\"Compare before and after\">",
+    "Une urgence ? Un dépannage ? Un projet de travaux ?": "An emergency? A repair? A renovation project?",
+    "On s’en occupe.": "We’ll handle it.",
+    "VD Services — urgence, dépannage, travaux : on s’en occupe.": "VD Services — emergencies, repairs, renovation: we handle it."
   },
   "ignorer": [
     "\" alt=\"",
