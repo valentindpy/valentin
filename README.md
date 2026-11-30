@@ -440,6 +440,26 @@ node outils/filmer-formulaire.mjs        # la version française
 node outils/filmer-formulaire.mjs en     # la version anglaise
 ```
 
+Elle montre **quatre portes d'entrée sur cinq** — urgence, dépannage, projet
+de travaux, travaux financés — chacune jouée jusqu'à son terme, avec une
+légende qui nomme l'étape. Un halo se pose sur chaque bouton avant qu'il soit
+pressé : sans lui, l'écran change et le spectateur ne sait pas ce qui l'a fait
+changer. La cinquième porte, les entités publiques, reste hors champ : une
+consultation de collectivité ne se décide pas depuis une page d'accueil.
+
+L'urgence ne finit pas sur un formulaire envoyé mais sur un **appel** : on
+appuie vraiment sur « Appeler l'entreprise d'astreinte », le `tel:` est retenu
+au vol — on filme, on ne téléphone pas — et la carte affichée est celle que
+montrerait le téléphone. C'est le vrai parcours : en urgence, le formulaire
+s'efface.
+
+Tout le texte ajouté (légendes, cartons, carte d'appel) vit dans `TEXTES`, en
+haut du script, une entrée par langue. Les valeurs saisies en font partie :
+la pièce est une « salle de bains » en français et un « bathroom » en anglais.
+
+Compter environ 90 secondes et 880 Ko par langue. La page ne charge la vidéo
+qu'une fois visible.
+
 **Vérifier qu'une langue marche vraiment.** Un dictionnaire complet ne
 garantit rien : une traduction peut avoir cassé un écran, ou débordé de la
 largeur d'un téléphone. Le parcours joué le dit.
