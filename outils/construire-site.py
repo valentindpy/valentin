@@ -712,6 +712,40 @@ head = (u'<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
 # La typographie francaise ne s'applique qu'a la version francaise — une
 # espace fine devant un point d'interrogation est une regle francaise, et
 # elle empecherait le dictionnaire de reconnaitre ses propres cles.
+# ---------------------------------------------------------------------
+#  Les chantiers montres en avant / apres
+#  La liste vit dans docs/chantiers.json et non dans la page : on ajoute
+#  un chantier sans toucher au HTML. Vide, la section reste cachee.
+#
+#  La construction echoue si une photo annoncee manque. Mieux vaut un
+#  build qui s'arrete qu'une image cassee sur le site : la premiere se
+#  voit tout de suite, la seconde se voit pendant des semaines.
+# ---------------------------------------------------------------------
+CHAMPS = ("titre", "lieu", "nature", "avant", "apres", "altAvant", "altApres")
+chantiers = json.load(io.open("docs/chantiers.json", encoding="utf-8"))["chantiers"]
+for c in chantiers:
+    manque = [k for k in CHAMPS if not c.get(k)]
+    if manque:
+        raise SystemExit("chantiers.json : il manque %s a « %s »"
+                         % (", ".join(manque), c.get("titre", "?")))
+    for cle in ("avant", "apres"):
+        chemin = c[cle]
+        if not chemin.startswith("/photos/"):
+            raise SystemExit("chantiers.json : %s doit commencer par /photos/ (%s)"
+                             % (cle, chemin))
+        sur_disque = os.path.join("site", chemin.lstrip("/"))
+        if not os.path.isfile(sur_disque):
+            raise SystemExit("chantiers.json : la photo %s n'existe pas.\n"
+                             "   Deposez l'originale dans photos-sources/ puis lancez\n"
+                             "   python3 outils/photos-chantiers.py" % sur_disque)
+
+vieux = "var CHANTIERS=[];"
+if corps.count(vieux) != 1:
+    raise SystemExit("la liste des chantiers a change de forme dans docs/site-accueil.html")
+corps = corps.replace(vieux, "var CHANTIERS=%s;" % json.dumps(
+    [{k: c[k] for k in CHAMPS} for c in chantiers], ensure_ascii=False), 1)
+print("site/photos/                 ", len(chantiers), "chantier(s) en avant / apres")
+
 brut = head + corps
 acc = typographier(brut) + u"\n</body>\n</html>\n"
 io.open("site/index.html", "w", encoding="utf-8").write(acc)

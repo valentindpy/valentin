@@ -1,0 +1,33 @@
+{
+  "_lisez_moi": [
+    "Les chantiers montrés en avant / après sur la page d'accueil.",
+    "",
+    "La règle, et elle n'est pas négociable : une photo ne va ici que si",
+    "elle vient du chantier qu'elle prétend montrer. Un avant/après",
+    "emprunté est une pratique commerciale trompeuse au sens de l'article",
+    "L121-2 du code de la consommation, au même titre qu'un faux avis, et",
+    "c'est ce qui se vérifie en premier sur un site de travaux.",
+    "",
+    "Tant que cette liste est vide, la section n'apparaît pas sur le site.",
+    "",
+    "Pour ajouter un chantier :",
+    "  1. déposez les deux photos d'origine dans photos-sources/",
+    "  2. lancez  python3 outils/photos-chantiers.py",
+    "     (il les recadre en 4/3, les ramène à 1200 px et les écrit",
+    "      dans site/photos/)",
+    "  3. ajoutez l'entrée ci-dessous",
+    "  4. relancez  python3 outils/construire-site.py",
+    "",
+    "Chaque entrée demande :",
+    "  titre     ce qu'on a fait, court      « Rénovation complète »",
+    "  lieu      la commune                  « Cannes »",
+    "  nature    appartement ou villa        « Appartement 3 pièces »",
+    "  avant     /photos/<nom>-avant.jpg",
+    "  apres     /photos/<nom>-apres.jpg",
+    "  altAvant  ce que montre la photo, pour qui ne la voit pas",
+    "  altApres  idem",
+    "",
+    "L'accord écrit du client avant toute publication : c'est son logement."
+  ],
+  "chantiers": []
+}

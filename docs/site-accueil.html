@@ -383,6 +383,45 @@ section.blanc .besoin:hover{background:var(--papier)}
 .avis figcaption{margin-top:auto;padding-top:var(--e2);font-size:.92rem;color:var(--encre-3)}
 .avis figcaption b{font-weight:600;color:var(--encre-2)}
 
+/* ----- avant / apres ----------------------------------------------------------
+   Meme principe que les avis : la section n'existe que s'il y a de vrais
+   chantiers a montrer. Des avant/apres qui ne viennent pas des chantiers
+   suivis seraient une publicite trompeuse au sens de l'article L121-2 du
+   code de la consommation, exactement comme un faux temoignage — et c'est
+   ce qui se verifie en premier sur un site de travaux.
+
+   La comparaison se fait au clip-path et non a une boite qui retrecit :
+   une image dans une boite plus etroite qu'elle serait ecrasee. Ici les
+   deux photos gardent leur taille, on decoupe simplement celle du dessus. */
+.chantiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:var(--e5)}
+.chantier{margin:0;display:flex;flex-direction:column;gap:var(--e2)}
+.compare{position:relative;overflow:hidden;border-radius:var(--r);
+  background:var(--papier-2);box-shadow:var(--ombre-2);--pos:50%}
+.compare img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.compare .avant{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare .etiq{position:absolute;top:var(--e2);font:600 11px/1 var(--sans);
+  letter-spacing:.15em;text-transform:uppercase;padding:7px 10px;border-radius:var(--r);
+  background:rgba(23,34,46,.82);color:#F5F2EC;pointer-events:none}
+.compare .etiq-a{left:var(--e2)} .compare .etiq-b{right:var(--e2)}
+/* Le trait et sa poignee suivent la valeur du curseur. Leurs couleurs ne
+   suivent pas le theme : ils sont poses sur une photographie, pas sur la
+   page. En sombre, un trait couleur papier aurait disparu sur une image
+   sombre. Clair avec un cerne fonce, ils se lisent sur n'importe quoi. */
+.compare .trait{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;
+  background:#F5F2EC;transform:translateX(-1px);pointer-events:none;
+  box-shadow:0 0 0 1px rgba(23,34,46,.3)}
+.compare .rond{position:absolute;top:50%;left:var(--pos);width:38px;height:38px;
+  margin:-19px 0 0 -19px;border-radius:50%;background:#F5F2EC;
+  box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 0 1px rgba(23,34,46,.2);pointer-events:none;
+  display:grid;place-items:center;color:#17222E;font-size:13px;letter-spacing:-.08em}
+/* Le curseur est un vrai input : il se prend a la souris, au doigt et au
+   clavier, et un lecteur d'ecran l'annonce. Invisible, mais present. */
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;
+  opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;background:none}
+.compare input:focus-visible ~ .rond{outline:3px solid var(--terre);outline-offset:3px}
+.chantier figcaption{display:flex;flex-direction:column;gap:3px;font-size:.92rem;color:var(--encre-3)}
+.chantier figcaption b{font-weight:600;font-size:1.05rem;color:var(--encre);font-family:var(--serif)}
+
 /* ----- partenaires ------------------------------------------------------------ */
 .liste{list-style:none;margin:var(--e2) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--e2)}
 .liste li{padding-left:27px;position:relative;font-size:.97rem;color:var(--encre-2)}
@@ -716,6 +755,22 @@ footer p+p{margin-top:var(--e2)}
     </div>
   </section>
 
+  <!-- Avant / apres. Rempli par le script a partir de CHANTIERS, lui-meme
+       ecrit par la construction depuis docs/chantiers.json. Cachee tant que
+       la liste est vide : un site qui montre des cadres vides fait pire que
+       rien, et un site qui montre les chantiers d'un autre ment. -->
+  <section id="chantiers" hidden>
+    <div class="wrap">
+      <div class="titre">
+        <span class="oeil">Avant / après</span>
+        <h2>Des chantiers que nous avons suivis</h2>
+        <p class="menu-note">Appartements et villas, de Fréjus à Nice.
+          Faites glisser pour comparer. Chaque photo vient du chantier qu’elle montre.</p>
+      </div>
+      <div class="chantiers" id="chantiers-liste"></div>
+    </div>
+  </section>
+
   <section id="partenaires">
     <div class="wrap">
       <div class="titre monte">
@@ -1017,6 +1072,46 @@ function peindreAvis(){
   section.hidden=false;
 }
 peindreAvis();
+
+/* ----- avant / apres ---------------------------------------------------
+   CHANTIERS est ecrit par la construction depuis docs/chantiers.json.
+   Vide, la section reste cachee : montrer un cadre vide, ou pire les
+   chantiers de quelqu'un d'autre, vaut moins que ne rien montrer. */
+var CHANTIERS=[];
+function peindreChantiers(){
+  var section=document.getElementById("chantiers");
+  if(!section||!CHANTIERS.length)return;
+  document.getElementById("chantiers-liste").innerHTML=CHANTIERS.map(function(c,n){
+    var id="cmp-"+n;
+    return '<figure class="chantier">'
+      +'<div class="compare" id="'+id+'">'
+        +'<img class="apres" src="'+echappe(c.apres)+'" alt="'+echappe(c.altApres)+'"'
+          +' width="1200" height="900" loading="lazy" decoding="async">'
+        +'<img class="avant" src="'+echappe(c.avant)+'" alt="'+echappe(c.altAvant)+'"'
+          +' width="1200" height="900" loading="lazy" decoding="async">'
+        +'<span class="etiq etiq-a">Avant</span>'
+        +'<span class="etiq etiq-b">Après</span>'
+        +'<span class="trait"></span><span class="rond">◂▸</span>'
+        +'<input type="range" min="0" max="100" value="50" step="1"'
+          +' aria-label="Comparer l’avant et l’après">'
+      +'</div>'
+      +'<figcaption><b>'+echappe(c.titre)+'</b><span>'+echappe(c.lieu)+' · '+echappe(c.nature)+'</span></figcaption>'
+    +'</figure>';
+  }).join("");
+  /* Un seul chantier ne doit pas s'etaler sur toute la largeur : en 4/3,
+     une image de 1 100 pixels de large en fait 825 de haut, et on ne voit
+     plus qu'elle. Meme correction que pour les avis. */
+  if(CHANTIERS.length<3)
+    document.getElementById("chantiers-liste").style.maxWidth=(CHANTIERS.length*520)+"px";
+  [].slice.call(document.querySelectorAll(".compare")).forEach(function(box){
+    var curseur=box.querySelector("input");
+    function suivre(){box.style.setProperty("--pos",curseur.value+"%")}
+    curseur.addEventListener("input",suivre);
+    suivre();
+  });
+  section.hidden=false;
+}
+peindreChantiers();
 
 function texteFormulaire(form,titre){
   var L=[titre,""];

@@ -148,6 +148,45 @@ et sont prêts à être branchés sur un point de réception. Trois valeurs sont
 compléter avant mise en ligne : l'adresse du siège, le SIREN et l'hébergeur,
 signalées en rouge sur la page.
 
+### Avant / après
+
+La section « Des chantiers que nous avons suivis » compare deux photos d'un
+même chantier, avec un curseur qu'on fait glisser. Elle est **cachée tant
+qu'il n'y a rien à montrer** — comme celle des avis, et pour la même raison :
+un avant/après emprunté est une pratique commerciale trompeuse au sens de
+l'article L121-2 du code de la consommation, exactement comme un faux
+témoignage, et c'est ce qui se vérifie en premier sur un site de travaux.
+
+Pour ajouter un chantier :
+
+```
+mkdir -p photos-sources                    # les originales, non versionnées
+# y déposer chantier-avant.jpg et chantier-apres.jpg
+python3 outils/photos-chantiers.py         # → site/photos/, en 1200 × 900
+# ajouter l'entrée dans docs/chantiers.json
+python3 outils/construire-site.py
+```
+
+`outils/photos-chantiers.py` **retire les données EXIF**. Une photo prise au
+téléphone chez un client porte les coordonnées GPS de son logement, la date
+et le modèle d'appareil : la publier telle quelle publie l'adresse de
+quelqu'un. Il applique d'abord l'orientation EXIF — sinon la photo ressort
+couchée — puis recadre au centre en 4/3, ramène à 1200 pixels et réenregistre
+depuis les pixels, ce qui ne laisse rien passer. Il refuse une photo plus
+petite que la cible : l'agrandir ne crée pas de détail.
+
+**L'avant et l'après doivent être pris du même point**, sinon la comparaison
+ne compare rien : le visiteur voit deux pièces, pas une transformation. Et
+l'accord écrit du client avant publication : c'est son logement.
+
+La construction **échoue** si une photo annoncée dans `chantiers.json`
+n'existe pas. Un build qui s'arrête se voit tout de suite ; une image cassée
+en ligne se voit pendant des semaines.
+
+Le titre, le lieu et la nature de chaque chantier passent par le dictionnaire
+comme le reste du site : ajouter un chantier fait apparaître trois lignes dans
+le rapport de construction tant qu'on ne les a pas traduites.
+
 ## `docs/audit.html` — la revue avant lancement
 
 Vingt-deux points relevés sur la plateforme, le parcours client et le modèle de
